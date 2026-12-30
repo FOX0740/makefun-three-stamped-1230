@@ -33,6 +33,12 @@ def main():
     assert written.count("STAMPED") == 3, written
     for day in ("Day 1", "Day 2", "Day 3"):
         assert day in written, day
+    assert written == ENTRY, "read-back differs from ENTRY"
+    assert written == written.strip(), repr(written[:20])
+    stamped_lines = [ln for ln in written.splitlines() if "STAMPED" in ln]
+    assert len(stamped_lines) == 3, stamped_lines
+    assert [ln.split(" —")[0] for ln in stamped_lines] == ["Day 1", "Day 2", "Day 3"]
+    assert all(ln == ln.strip() for ln in written.splitlines())
     print(f"entry.txt written: {len(written)} characters")
 
 
